@@ -4,6 +4,7 @@ inventory = []
 def show_menu():
     print("\n=== Inventory Manager ===")
     print("1. Add item")
+    print("2. View all items")
     print("0. Exit")
 
 
@@ -23,6 +24,16 @@ def add_item():
         return
     inventory.append({"name": name, "price": price, "quantity": quantity})
     print(f"Added {name}.")
+    
+def view_items():
+    if not inventory:
+        print("Inventory is empty")
+        return
+    print(f"\n{'Name': <20}{'Price': >10}{'Qty': >8}")    
+    print("-" * 38)
+    for item in inventory:
+        print(f"{item['name']:<20}{item['price']:>10.2f}{item['quantity']:>8}")    
+        
 
 
 def main():
@@ -31,6 +42,8 @@ def main():
         choice = input("Choose Option: ").strip()
         if choice == "1":
             add_item()
+        elif choice == "2":
+            view_items()    
         elif choice == "0":
             print("Goodbye")
             break
